@@ -130,7 +130,7 @@ In ENRG-Energy v1:
 
 - the event object is **confirmed electricity production**;
 - SRC is issued only for validated energy events (Proof of Production);
-- the SRC economic model (emission, funds, staking, buyback) is tuned for energy.
+- the SRC economic model (emission, funds, staking, supply retirement) is tuned for energy.
 
 For other profiles:
 

@@ -106,14 +106,7 @@ The protocol SHALL prevent:
 
 This specification defines protocol economics only.
 
-It does not prescribe:
-
-- Market value
-- Exchange mechanisms
-- Trading platforms
-- Price discovery
-
-These are external to the protocol.
+It does not prescribe token pricing, external financial arrangements or venues; these are external to the protocol.
 
 ---
 

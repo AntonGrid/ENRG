@@ -14,7 +14,7 @@ Establishing trust between a physical device and a digital system. Data verifica
 
 ### 2. Domain Profile
 
-Domain-specific logic: tokenization, reward calculation, economic model, fees, buyback and burn mechanisms. This is the *first* use case for the Core Protocol, but not the only one.
+Domain-specific logic: tokenization, reward calculation, economic model, fees, supply-retirement and treasury mechanisms. This is the *first* use case for the Core Protocol, but not the only one.
 
 ### Problem with the Current Architecture
 
@@ -46,7 +46,7 @@ Responsible for:
 - Interpreting data from the Core Protocol in domain terms
 - Tokenization of domain assets
 - Economic model (emission, distribution, fees)
-- Buyback and burn mechanisms (if applicable)
+- Supply-retirement and treasury mechanisms (if applicable)
 - User interfaces and business logic
 
 The Domain Profile **does not know** how trust is established at the Core Protocol level. It receives already verified data and works with it.

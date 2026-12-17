@@ -82,7 +82,7 @@ Unsupported protocol versions SHALL be rejected.
 | Decimals                  | 9 (`SRC_DECIMALS = 9`; 1 SRC = 1e9 atomics)                      |
 | Max Supply                | 1e18 atomics = 1,000,000,000 SRC (`MAX_SUPPLY_ATOMIC`)           |
 | Emission Formula          | `E(S) = 1 MWh × 10^S` (`INITIAL_ENERGY_PER_SRC`, `k = 10`)       |
-| Commission                | 15%: buyback 20 / staking 40 / dao 30 / emergency 10             |
+| Commission                | 15%: supply-retirement (legacy `buyback`) 20 / staking 40 / dao 30 / emergency 10 |
 | Trust Levels              | Basic / Verified / Industrial / Institutional (v7.0 §15)         |
 | ERS                       | Energy Reputation Score (v7.0 §16/§27)                           |
 | Pool distribution         | 1 MWh threshold, proportional + ERS-weighted (v7.0 §14/§16)      |
