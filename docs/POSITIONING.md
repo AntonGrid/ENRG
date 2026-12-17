@@ -54,7 +54,7 @@ in real time, verification still runs on annual manual audits.
 
 - **Registries & certificate issuers** (REC/GO, carbon): cheaper, real-time,
   fraud-resistant verification;
-- **Utilities and energy retailers**: P2P settlement on provable generation;
+- **Utilities and energy retailers**: settlement and audit on provable generation;
 - **Solar installers / EPCs / asset owners**: bankable production data;
 - **ESG/assurance firms**: machine-verifiable evidence packs for CSRD/CBAM/SAF
   (same regulatory wave Energy Web addresses — but with a hardware root of trust);

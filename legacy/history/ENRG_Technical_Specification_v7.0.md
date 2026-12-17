@@ -19,7 +19,7 @@ May 2026
 
 ENRG Protocol is designed as a decentralized verification and settlement protocol for energy. This document describes the architecture, operational logic, security mechanisms, mathematical emission model, and development roadmap.
 
-The protocol is built on the concept of Proof-of-Production — a cryptographic proof of energy generation obtained from IoT devices. The key innovation is the asymptotic emission model, where the difficulty of mining tokens grows exponentially, ensuring permanent scarcity. The protocol is structured on four layers: physical (IoT), network (oracles and pools), protocol (Solana smart contracts), and market (P2P trading and certificates). The current implementation includes a working smart contract, a tested IoT device, and a fully described token economy.
+The protocol is built on the concept of Proof-of-Production — a cryptographic proof of energy generation obtained from IoT devices. The key innovation is the asymptotic emission model, where the difficulty of mining tokens grows exponentially, ensuring permanent scarcity. The protocol is structured on four layers: physical (IoT), network (oracles and pools), protocol (Solana smart contracts), and application (attestation and settlement). The current implementation includes a working smart contract, a tested IoT device, and a fully described token economy.
 
 ---
 
@@ -51,7 +51,7 @@ The ENRG architecture consists of four layers:
 
 3. **Protocol Layer (ENRG Core):** Smart contracts on Solana responsible for minting, staking, vesting, and fee distribution.
 
-4. **Market Layer (ENRG Market):** A decentralized P2P marketplace for trading energy, carbon credits, and derivatives.
+4. **Application Layer:** Verified energy records and attestations that producers, utilities, and auditors can consume directly. The protocol itself does not operate an order-matching venue.
 
 ---
 
@@ -162,13 +162,13 @@ Each producer accumulates a reputation score based on:
 - volume of verified energy;
 - absence of anomalies in the generation profile.
 
-A high ERS provides advantages in pool reward distribution and access to premium ENRG Market features.
+A high ERS provides advantages in pool reward distribution and priority access to verified-producer programs.
 
 ---
 
 ### 17. Token Design
 
-The ENRG token is an SPL token on Solana with 9 decimal places. Maximum supply: 1,000,000,000 ENRG. The token has built-in utility: staking (share of fees), access to energy data, DAO voting, settlements in ENRG Market.
+The ENRG token is an SPL token on Solana with 9 decimal places. Maximum supply: 1,000,000,000 ENRG. The token has built-in utility: staking (share of fees), access to verified energy data, DAO voting.
 
 ---
 
@@ -176,7 +176,7 @@ The ENRG token is an SPL token on Solana with 9 decimal places. Maximum supply: 
 
 The protocol fee of 15% is distributed as follows:
 
-- 20% → Buyback & Burn
+- 20% → Supply-retirement reserve (protocol-owned; legacy instruction `buyback_and_burn`)
 - 40% → Staking Pool
 - 30% → DAO Treasury
 - 10% → Emergency Fund
@@ -191,9 +191,9 @@ The protocol treasury consists of four PDA accounts: buyback, staking, dao, emer
 
 ---
 
-### 20. Buyback and Burn
+### 20. Supply Retirement
 
-20% of the fee from each mint is automatically burned. This creates constant deflationary pressure. The mechanism is implemented through the `buyback_and_burn` instruction, which executes a `burn` CPI to the SPL Token Program.
+20% of the fee from each mint is retired from a protocol-owned account. This is supply retirement, not a market purchase: the protocol never buys its token on a market. The mechanism is implemented through the legacy `buyback_and_burn` instruction (the name is part of the Anchor discriminator and cannot change), which executes a `burn` CPI on tokens already held by the protocol's reserve account.
 
 ---
 
@@ -268,21 +268,21 @@ A special adapter will be developed for integration with industrial meters (Siem
 
 ---
 
-### 29. Energy Data Economy
+### 29. Verified Energy Data
 
-Verified energy production data becomes a commodity. ENRG Market provides paid access to aggregated anonymized data for analysts, traders, and researchers.
-
----
-
-### 30. ENRG Market
-
-A decentralized P2P marketplace for trading energy, carbon credits, and derivatives. Marketplace smart contracts ensure automatic order matching and settlements in ENRG.
+Verified energy-production records are exposed with an auditable provenance trail for utilities, registries, asset owners, and researchers. Access to aggregated anonymized data is a protocol service; the protocol does not operate an exchange or an order-matching venue.
 
 ---
 
-### 31. Carbon Credits Vision
+### 30. Settlement Interfaces
 
-Each verified ENRG obtained from green energy can be converted into a tokenized carbon credit. This creates an additional market and stimulates green generation.
+Verified generation facts and attestations are available to energy-market participants (producers, utilities, retailers, auditors) through the oracle API and on-chain accounts. Settlement of electricity and energy-attribute contracts happens in the participants' own systems; the protocol supplies the cryptographic proof, not a venue.
+
+---
+
+### 31. Energy Attribute Certificates
+
+Generation records can be cited as tamper-evident evidence by registries issuing renewable-energy certificates (REC/GO). The protocol itself does not issue or settle certificates; it makes the underlying meter data verifiable.
 
 ---
 
@@ -334,7 +334,7 @@ Horizontal scaling through multiple oracles and pool sharding. Transition to Swi
 
 - Number of registered devices.
 - Total verified energy (MWh).
-- Volume of burned tokens (ENRG).
+- Volume of SRC retired through the protocol reserve.
 - TVL in staking.
 - Number of active pools.
 - Average ERS of the network.
@@ -350,14 +350,14 @@ Target grants: Solana Foundation, Superteam Earn, Gitcoin Grants. Directions: or
 ### 39. Roadmap 2026-2030
 
 - **Q2-Q3 2026:** Testnet, IoT prototype, first mint on devnet.
-- **Q4 2026 – Q1 2027:** Mainnet, first devices, DEX listing.
-- **Q2-Q3 2027:** Vault activation, Buyback & Burn, industrial producers.
-- **2028:** ENRG Market, P2P trading.
-- **2029:** Cross-chain integration, carbon credits.
+- **Q4 2026 – Q1 2027:** Mainnet, first pilot devices, verified-generation onboarding.
+- **Q2-Q3 2027:** Vault activation, supply retirement, industrial producers, PoI attestation of the AI layer.
+- **2028:** Pilot expansion, ERS reputation programs, export of verified generation records (1C / logistics integrations).
+- **2029:** Large-scale device fleets and registry/audit integrations.
 - **2030:** Full DAO, institutional level.
 
 ---
 
 ### 40. Long-Term Vision
 
-ENRG becomes a global settlement layer for the energy market, ensuring transparency, scarcity, and fair compensation for every energy producer. A protocol that cannot be stopped and requires no trust in central authorities.
+ENRG becomes a global verification and proof layer for energy generation, ensuring transparency, auditable scarcity, and fair compensation for every energy producer. A protocol that cannot be stopped and requires no trust in central authorities.
